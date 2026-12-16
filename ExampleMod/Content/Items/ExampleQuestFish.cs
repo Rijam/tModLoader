@@ -1,4 +1,6 @@
+using ExampleMod.Content.Biomes;
 using Terraria;
+using Terraria.GameContent.FishDropRules;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -35,5 +37,16 @@ namespace ExampleMod.Content.Items
 			// What it says on the bottom of the angler's text box of how to catch the fish.
 			catchLocation = CatchLocationText.Value;
 		}
+
+		public override void FishDrops(GameContentFishDropPopulator populator) {
+			populator.AddQuestFish(
+				tier: AFishDropRulePopulator.Rarity.Uncommon,
+				chanceDenominator: 1,
+				itemType: Type,
+				PlayerUpsidedown
+			);
+		}
+
+		public AFishingCondition PlayerUpsidedown = new AFishDropRulePopulator.DelegateFishingCondition((FishingContext context) => context.Player.gravDir == -1);
 	}
 }

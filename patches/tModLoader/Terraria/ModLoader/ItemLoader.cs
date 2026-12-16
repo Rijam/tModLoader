@@ -10,6 +10,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.GameContent.FishDropRules;
 using Terraria.GameContent.Golf;
 using Terraria.GameContent.Items;
 using Terraria.GameContent.Prefixes;
@@ -2451,6 +2452,13 @@ public static class ItemLoader
 
 		foreach (GlobalItem g in HookModifyArmorSets.Enumerate()) {
 			g.ModifyArmorSets();
+		}
+	}
+
+	public static void FishDrops(GameContentFishDropPopulator populator)
+	{
+		foreach (ModItem item in items) {
+			item.FishDrops(populator);
 		}
 	}
 }

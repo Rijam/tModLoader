@@ -9,6 +9,7 @@ using ReLogic.Content;
 using ReLogic.Utilities;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.GameContent.FishDropRules;
 using Terraria.GameContent.Golf;
 using Terraria.ID;
 using Terraria.Localization;
@@ -1627,6 +1628,10 @@ ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float const
 	/// <param name="forcedRandom">The random placement offset to use, if assigned</param>
 	/// <param name="overrideCanPlace">Indicates if the tile can be placed</param>
 	public virtual void OverridePlacementTile(int i, int j, ref int tileToCreate, ref int previewPlaceStyle, ref int? forcedRandom, ref bool? overrideCanPlace)
+	{
+	}
+
+	public virtual void FishDrops(GameContentFishDropPopulator populator)
 	{
 	}
 }
